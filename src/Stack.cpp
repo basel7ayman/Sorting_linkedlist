@@ -89,7 +89,7 @@ Node* Stack::getNodeByIndex(int index) {
   }
 
   if (current == nullptr) {
-    throw std::out_of_range("index after the end of the list");
+    throw std::out_of_range("index not found in the list");
   }
 
   return current;

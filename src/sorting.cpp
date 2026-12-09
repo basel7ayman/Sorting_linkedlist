@@ -2,16 +2,22 @@
 
 #include <iostream>
 
+void swap(int& x, int& y) {
+  int tmp = x;
+  x = y;
+  y = tmp;
+}
+
 void bubbleSort(Stack& l) {
   int count = l.getCount();
-  int flag = 0;
-  for (int i = 0; i < count - 1 && flag == 0; i++) {
-    flag = 1;
+  int isSwapped = false;
+  for (int i = 0; i < count - 1 && isSwapped == false; i++) {
+    isSwapped = true;
     Node* current = l.getHead();
     for (int j = 0; j < count - 1 - i; j++) {
       if (current->data > current->next->data) {
         l.swap(current, current->next);
-        flag = 0;
+        isSwapped = false;
       }
       current = current->next;
     }
@@ -32,6 +38,31 @@ void selectionSort(Stack& l) {
     current = current->next;
   }
 }
+
+void insertionSort(Stack& l) {
+  Node* current = l.getHead();
+
+  if (current == nullptr || current->next == nullptr) return;
+
+  current = current->next;
+
+  while (current != nullptr) {
+    int tmp = current->data;
+    Node* search = current->prev;
+
+    while (search != nullptr && search->data > tmp) {
+      search->next->data = search->data;
+      search = search->prev;
+    }
+    if (search == nullptr)
+      l.getHead()->data = tmp;
+    else
+      search->next->data = tmp;
+
+    current = current->next;
+  }
+}
+
 bool binarySearch(Stack& l, int value) {
   bubbleSort(l);
 

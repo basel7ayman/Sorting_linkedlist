@@ -21,7 +21,6 @@ class Stack {
   void push(int);
   int pop();
   void display(void);
-  int getDataByIndex(int);
   Node* getNodeByIndex(int);
   int getCount();
   void swap(Node*, Node*);

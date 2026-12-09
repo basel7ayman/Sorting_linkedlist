@@ -39,7 +39,13 @@ int main() {
   s3.push(4);
   s3.push(2);
 
-  binarySearch(s3, 5);
+  std::cout << "Before selection sorting: " << std::endl;
+
+  s3.display();
+
+  insertionSort(s3);
+  std::cout << "After selection sorting: " << std::endl;
+  s3.display();
 
   return 0;
 }

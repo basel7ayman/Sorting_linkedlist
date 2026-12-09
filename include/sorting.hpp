@@ -5,9 +5,9 @@
 
 void bubbleSort(Stack&);
 void selectionSort(Stack&);
+void insertionSort(Stack& l);
 
 bool binarySearch(Stack&, int);
-
-int swap(int, int);
+void swap(int&, int&);
 
 #endif
